@@ -162,6 +162,7 @@ export function devicePage() {
     try {
       sim = await useSimulator(deviceDefinitionURL);
       sim.mount(document.getElementById('nativeDeviceFrame'));
+      if (sim.keyboard) sim.keyboard.pastesUnicode = can('pasteboard');
       // A pointer the page draws is its family's (a Mac display's).
       if (device.pointer) device.pointer.follow(sim);
     } catch (e) {
